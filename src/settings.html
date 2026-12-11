@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>KBMX Settings</title>
+<style>
+  body { font: 13px system-ui, sans-serif; margin: 0; background: #151515; color: #eee; }
+  header { padding: 14px 16px; background: #107c10; font-weight: 700; font-size: 15px; }
+  section { padding: 12px 16px; border-bottom: 1px solid #2a2a2a; }
+  h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #9d9d9d; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0; gap: 10px; }
+  .row input[type=range] { width: 180px; }
+  button { background: #2b2b2b; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 4px 10px; min-width: 110px; cursor: pointer; }
+  button.listening { background: #107c10; border-color: #1fa81f; }
+  .foot { padding: 12px 16px; display: flex; gap: 8px; justify-content: flex-end; position: sticky; bottom: 0; background: #151515; }
+  .foot button { min-width: 90px; }
+  .hint { color: #8a8a8a; font-size: 12px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>KBMX – Keyboard &amp; Mouse Controls</header>
+<section>
+  <h3>Mouse (right stick)</h3>
+  <div class="row"><label>Horizontal sensitivity <span id="sxv"></span></label><input id="sx" type="range" min="0.1" max="5" step="0.1"></div>
+  <div class="row"><label>Vertical sensitivity <span id="syv"></span></label><input id="sy" type="range" min="0.1" max="5" step="0.1"></div>
+  <div class="row"><label>Deadzone compensation <span id="dzv"></span></label><input id="dz" type="range" min="0" max="0.5" step="0.01"></div>
+  <div class="row"><label for="inv">Invert Y</label><input id="inv" type="checkbox"></div>
+  <p class="hint">Click the game video to capture the mouse. Esc releases it.</p>
+</section>
+<section>
+  <h3>Toggle</h3>
+  <div class="row"><span>Enable / disable keyboard &amp; mouse</span><button id="toggleKey" data-toggle></button></div>
+</section>
+<section>
+  <h3>Bindings</h3>
+  <div id="bindings"></div>
+  <p class="hint">Click a button, then press a key or mouse button / scroll wheel. Esc cancels.</p>
+</section>
+<div class="foot">
+  <button id="reset">Reset defaults</button>
+  <button id="save" style="background:#107c10;border-color:#1fa81f">Save</button>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

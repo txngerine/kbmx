@@ -1,0 +1,40 @@
+{
+  "name": "kbmx",
+  "productName": "KBMX",
+  "version": "1.0.0",
+  "description": "Xbox Cloud Gaming desktop client with keyboard & mouse support (virtual Xbox controller).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "start:nosandbox": "electron . --no-sandbox"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.kbmx.app",
+    "productName": "KBMX",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.games"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "maintainer": "KBMX <kbmx@localhost>",
+      "synopsis": "Xbox Cloud Gaming with keyboard and mouse"
+    }
+  },
+  "author": "KBMX"
+}
